@@ -1,177 +1,106 @@
-🎓 AI Student Placement Prediction & Career Recommendation System
+# 🎓 AI Student Placement Prediction & Career Recommendation System
 
-An AI-powered web application that predicts a student's placement
-probability and provides career guidance based on academic performance,
-technical skills, internships, projects, certifications, coding ability,
-communication skills, and other placement-related factors.
+An AI-powered web application that predicts a student's placement probability and provides career guidance based on academic performance, technical skills, internships, projects, certifications, coding ability, communication skills, and other placement-related factors.
 
-The project combines Machine Learning, Explainable AI (XAI), and
-Streamlit to create an interactive student placement dashboard.
+The project combines **Machine Learning, Explainable AI (XAI), and Streamlit** to create an interactive student placement dashboard.
 
-🚀 Project Overview
+## 📸 Project Preview
+
+![AI Student Placement Predictor](placement_ss.png)
+
+## 🚀 Project Overview
 
 The system takes a student's profile as input and produces:
 
-📊 Placement Probability
+- 📊 Placement Probability
+- 🟢🔴 Placement Prediction
+- 💼 Career / Job Role Recommendation
+- 🎯 Personalized Skill-Gap Suggestions
+- 🔍 Explainable AI — factors influencing the prediction
+- 📈 Feature contribution visualization
+- 📋 Student profile summary
 
-🟢🔴 Placement Prediction
+## ✨ Key Features
 
-💼 Career / Job Role Recommendation
+### 1. 🎓 Student Profile
 
-🎯 Personalized Skill-Gap Suggestions
+The application collects:
 
-🔍 Explainable AI -- factors influencing the prediction
-
-📈 Feature contribution visualization
-
-📋 Student profile summary
-
-The goal is to help students understand their placement readiness and
-identify areas that can be improved.
-
-✨ Key Features
-
-1. 🎓 Student Profile
-
-The application collects student information and placement-related
-attributes such as:
-
-CGPA
-
-Coding Score
-
-Communication Score
-
-Aptitude Score
-
-Number of Projects
-
-Internships
-
-Internship Duration
-
-Certifications
-
-Backlogs
-
-Attendance
-
-Technical Skills
-
-Soft Skills
-
-Hackathons
-
-2. 💻 Technical Skills
-
-The system considers multiple technical skill indicators:
-
-Python
-
-Java
-
-SQL
-
-Machine Learning
-
-Web Development
-
-Data Analysis
-
-3. 🔮 Placement Prediction
-
-A trained Logistic Regression model predicts whether the student is
-likely to be placed.
-
-Example:
-
-Placement Probability: 99.94%
-
-Prediction:
-LIKELY TO BE PLACED
-
-4. 💼 Career Recommendation
-
-Based on the student's profile and skills, the application recommends
-suitable career paths such as:
-
-Data Analyst
-
-Software Developer
-
-Machine Learning Engineer
-
-Web Developer
-
-Python Developer
-
-Other suitable technical roles
-
-5. 🎯 Skill Gap Analysis
-
-The system identifies areas where the student can improve.
-
-Examples:
-
-Improve coding score
-
-Improve communication
-
-Learn SQL
-
-Strengthen Python
-
-Gain internship experience
-
-Build more projects
-
-Improve technical skills
-
-6. 🔍 Explainable AI
-
-The project goes beyond simply giving a prediction.
-
-For Logistic Regression, the application calculates feature
-contributions using:
-
-Feature Contribution
-=
-Scaled Feature Value × Model Coefficient
-
-This allows the application to show factors that contributed positively
-or negatively to the prediction.
-
-Example:
-
-🟢 Positive Factors
 - CGPA
 - Coding Score
+- Communication Score
+- Aptitude Score
 - Projects
-- Internship Experience
-
-🔴 Areas to Improve
-- Communication
+- Internships and Internship Duration
+- Certifications
+- Backlogs
+- Attendance
 - Technical Skills
+- Soft Skills
+- Hackathons
 
-Important: A negative feature contribution does not necessarily
-mean that the feature is inherently bad. It represents how that
-student's value for the feature interacts with the learned model
-coefficients and training-data distribution.
+### 2. 💻 Technical Skills
 
-🤖 Machine Learning
+The system considers:
 
-Dataset
+- Python
+- Java
+- SQL
+- Machine Learning
+- Web Development
+- Data Analysis
 
-The project uses a dataset containing 1,500 student records and 21
-columns.
+### 3. 🔮 Placement Prediction
 
-The placement prediction model uses 19 numerical/binary input
-features.
+A trained **Logistic Regression** model predicts whether the student is likely to be placed.
 
-Job_Role is not used as an input to the placement model.
+**Example:**
 
-Model Features
+```text
+Placement Probability: 99.94%
+Prediction: LIKELY TO BE PLACED
+```
 
+### 4. 💼 Career Recommendation
+
+The application recommends suitable career paths such as:
+
+- Data Analyst
+- Software Developer
+- Machine Learning Engineer
+- Web Developer
+- Python Developer
+- Other suitable technical roles
+
+### 5. 🎯 Skill Gap Analysis
+
+The system identifies areas where the student can improve, such as coding, communication, SQL, Python, internships, projects, and technical skills.
+
+### 6. 🔍 Explainable AI
+
+For Logistic Regression, feature contributions are calculated using:
+
+```text
+Feature Contribution = Scaled Feature Value × Model Coefficient
+```
+
+This helps show which factors contributed positively or negatively to an individual prediction.
+
+> **Note:** A negative feature contribution does not necessarily mean that the feature is inherently bad. It represents how that student's value interacts with the learned model coefficients and training-data distribution.
+
+## 🤖 Machine Learning
+
+### Dataset
+
+- **Records:** 1,500 students
+- **Columns:** 21
+- **Placement Model Features:** 19 numerical/binary features
+- **Target:** `Placement`
+- `Job_Role` is not used as an input to the placement model.
+
+### Model Features
+
+```text
 CGPA
 Coding_Score
 Communication_Score
@@ -191,42 +120,32 @@ Web_Development
 Data_Analysis
 Hackathons
 Internship_Months
+```
 
-Target
+## 🧠 Model Selection
 
-Placement
+Four classification algorithms were compared using the same train/test split:
 
-🧠 Model Selection
+| Model | Accuracy | F1 Score | ROC-AUC |
+|---|---:|---:|---:|
+| 🥇 Logistic Regression | 81.33% | 81.33% | 91.08% |
+| Random Forest | 80.00% | 79.73% | 88.53% |
+| Gradient Boosting | 79.67% | 79.32% | 87.09% |
+| Decision Tree | 71.00% | 70.10% | 71.00% |
 
-Four classification algorithms were compared using the same train/test
-split:
+### 🏆 Selected Model
 
-Model                        Accuracy     F1 Score      ROC-AUC
+**Logistic Regression**
 
-🥇 Logistic Regression     81.33%   81.33%   91.08%
-Random Forest                  80.00%       79.73%       88.53%
-Gradient Boosting              79.67%       79.32%       87.09%
-Decision Tree                  71.00%       70.10%       71.00%
+- Accuracy: **81.33%**
+- Precision: **81.33%**
+- Recall: **81.33%**
+- F1 Score: **81.33%**
+- ROC-AUC: **91.08%**
 
-🏆 Selected Model
+## ⚙️ Machine Learning Pipeline
 
-Logistic Regression
-
-The model was selected because it achieved the highest performance among
-the tested models:
-
-Accuracy: 81.33%
-
-Precision: 81.33%
-
-Recall: 81.33%
-
-F1 Score: 81.33%
-
-ROC-AUC: 91.08%
-
-⚙️ Machine Learning Pipeline
-
+```text
 Student Dataset
       │
       ▼
@@ -253,50 +172,28 @@ Probability       Prediction
       │               │
       └───────┬───────┘
               ▼
-       Streamlit Dashboard
+      Streamlit Dashboard
               │
-      ┌───────┼───────────┐
-      ▼       ▼           ▼
- Career   Skill Gap     XAI
+       ┌──────┼──────┐
+       ▼      ▼      ▼
+    Career  Skill Gap  XAI
+```
 
-🛠️ Technologies Used
+## 🛠️ Technologies Used
 
-Programming Language
+- **Python**
+- **Pandas & NumPy** — data processing
+- **Scikit-learn** — machine learning
+- **Logistic Regression** — final model
+- **StandardScaler** — feature scaling
+- **Matplotlib** — visualization
+- **Joblib** — model storage
+- **Streamlit** — web application
+- **HTML & CSS** — UI styling
 
-Python
+## 📁 Project Structure
 
-Machine Learning
-
-Scikit-learn
-
-Logistic Regression
-
-StandardScaler
-
-Data Processing
-
-Pandas
-
-NumPy
-
-Visualization
-
-Matplotlib
-
-Model Storage
-
-Joblib
-
-Web Application
-
-Streamlit
-
-HTML
-
-CSS
-
-📁 Project Structure
-
+```text
 AI-Student-Placement-Predictor/
 │
 ├── dataset/
@@ -307,186 +204,149 @@ AI-Student-Placement-Predictor/
 │   ├── scaler.pkl
 │   └── features.pkl
 │
+├── placement_ss.png
+│
 ├── train_model.py
 ├── compare_models.py
 ├── predict.py
-├── gitignore
+├── .gitignore
 ├── app.py
 ├── requirements.txt
 └── README.md
+```
 
-💻 Installation
+## 💻 Installation
 
-1. Clone the Repository
+### 1. Clone the Repository
 
+```bash
 git clone https://github.com/Yankita-14/AI-Student-Placement-Predictor.git
-
-Move into the project directory:
-
 cd AI-Student-Placement-Predictor
+```
 
-2. Create a Virtual Environment (Recommended)
+### 2. Create a Virtual Environment
 
+```bash
 python -m venv venv
+```
 
-Activate it on Windows:
+Windows:
 
+```bash
 venv\Scripts\activate
+```
 
-3. Install Dependencies
+### 3. Install Dependencies
 
+```bash
 pip install -r requirements.txt
+```
 
-📦 requirements.txt
+## 🏋️ Train the Model
 
-Recommended dependencies:
-
-pandas
-numpy
-scikit-learn
-joblib
-streamlit
-matplotlib
-
-🏋️ Train the Model
-
-To train the placement prediction model:
-
+```bash
 python train_model.py
+```
 
-The script generates:
+This generates:
 
+```text
 models/placement_model.pkl
 models/scaler.pkl
 models/features.pkl
+```
 
-📊 Compare Machine Learning Models
+## 📊 Compare Models
 
-To compare the tested classification algorithms:
-
+```bash
 python compare_models.py
+```
 
-The script evaluates:
+The script evaluates Accuracy, Precision, Recall, F1 Score, and ROC-AUC.
 
-Accuracy
+## 🔮 Test a Prediction
 
-Precision
-
-Recall
-
-F1 Score
-
-ROC-AUC
-
-🔮 Test a Prediction
-
-To test the trained model without the web interface:
-
+```bash
 python predict.py
+```
 
-Example output:
+Example:
 
-==============================
+```text
 STUDENT PLACEMENT RESULT
-==============================
+
 Placement Probability: 99.94 %
 Prediction: LIKELY TO BE PLACED
+```
 
-🌐 Run the Streamlit Application
+## 🌐 Run the Streamlit Application
 
-Start the web application with:
-
+```bash
 python -m streamlit run app.py
+```
 
-Streamlit will open the application in your browser.
+The application will open in your browser.
 
-🎨 Application Workflow
+## 🎨 Application Workflow
 
-        🎓 Student
-            │
+```text
+🎓 Student
+    │
+    ▼
+Enter Profile Details
+    │
+    ▼
+Academic Information
+    │
+    ▼
+Technical Skills
+    │
+    ▼
+Internship / Project Details
+    │
+    ▼
+🚀 Analyze Profile
+    │
+    ▼
+Machine Learning Model
+    │
+    ├───────────────┐
+    ▼               ▼
+Placement       Probability
+Prediction          │
+    │               │
+    └───────┬───────┘
             ▼
-   Enter Profile Details
-            │
-            ▼
-   Academic Information
-            │
-            ▼
-    Technical Skills
-            │
-            ▼
- Internship / Project Details
-            │
-            ▼
-     🚀 Analyze Profile
-            │
-            ▼
-   Machine Learning Model
-            │
-            ▼
-   ┌────────┴────────┐
-   ▼                 ▼
-Placement        Probability
-Prediction
-   │
-   ├───────────────┐
-   ▼               ▼
-Career           Skill Gap
-Recommendation   Analysis
-   │
-   ▼
-Explainable AI
+    ┌───────┼────────┐
+    ▼       ▼        ▼
+ Career  Skill Gap   XAI
+Recommendation Analysis
+```
 
-📈 Model Evaluation
+## 📈 Model Evaluation
 
-The dataset is divided into:
+- Training Data: **80%**
+- Testing Data: **20%**
+- `random_state = 42`
+- `stratify = y`
+- Feature scaling: `StandardScaler()`
+- Final model: `LogisticRegression(max_iter=1000)`
 
-Training Data: 80%
-Testing Data: 20%
+## 🔍 Explainable AI Details
 
-The split uses:
+The application uses Logistic Regression coefficients to estimate individual feature contributions:
 
-random_state=42
-stratify=y
-
-Feature scaling is performed using:
-
-StandardScaler()
-
-The final model is:
-
-LogisticRegression(max_iter=1000)
-
-🔍 Explainable AI Details
-
-The application uses Logistic Regression coefficients to estimate
-individual feature contributions.
-
-For each student:
-
+```python
 feature_effects = student_scaled[0] * coefficients
+```
 
-The result is then used to identify the strongest positive and negative
-contributions.
+The top contributing features are displayed using a horizontal bar chart.
 
-The application visualizes the top contributing features through a
-horizontal bar chart.
+## 🎯 Example Use Case
 
-Interpretation
+A sample student profile:
 
-A positive contribution means that the student's feature value
-contributed positively to the model's placement score.
-
-A negative contribution means that the feature value contributed
-negatively to the model's calculated score.
-
-This should be interpreted as a model explanation, not as a
-universal statement that a particular skill or characteristic is good or
-bad.
-
-🎯 Example Use Case
-
-Suppose a student enters:
-
+```text
 CGPA                : 8.5
 Coding Score        : 85
 Communication Score : 78
@@ -500,9 +360,11 @@ Technical Skills    : 8
 Soft Skills         : 8
 Hackathons          : 2
 Internship Months   : 8
+```
 
-The system processes the profile and provides:
+The system provides:
 
+```text
 Placement Probability
         ↓
 Placement Prediction
@@ -512,158 +374,67 @@ Career Recommendation
 Skill Gap Analysis
         ↓
 Explainable AI
+```
 
-💡 Why This Project?
+## 💡 Why This Project?
 
-This project demonstrates multiple skills in a single application:
+This project demonstrates practical skills in:
 
-Machine Learning
+- Machine Learning
+- Classification
+- Data preprocessing
+- Feature scaling
+- Model evaluation and comparison
+- Probability prediction
+- Explainable AI
+- Data visualization
+- Streamlit web development
+- Career recommendation logic
 
-Classification
+## 🔮 Future Enhancements
 
-Data preprocessing
+- Interactive analytics dashboard
+- Advanced model tuning
+- SHAP-based explanations
+- Personalized learning roadmap
+- Course recommendations
+- Resume analysis and skill extraction
+- Interview preparation module
+- Company-specific placement prediction
+- Cloud deployment
+- User authentication and student database
 
-Feature scaling
+## ⚠️ Limitations
 
-Model evaluation
+The prediction quality depends on the dataset used for training. An **81.33% accuracy** does not mean that a student's real-world placement outcome can be predicted with 81.33% certainty.
 
-Model comparison
+Real placement decisions can also depend on interview performance, resume quality, company requirements, economic conditions, job availability, competition, and other factors not represented in the dataset.
 
-Probability prediction
+Therefore, this system should be considered an **educational decision-support tool**, not a guaranteed placement predictor.
 
-Explainable AI
+## 📌 Resume Description
 
-Data visualization
+**AI Student Placement Prediction & Career Recommendation System**
 
-Web application development
+Developed an AI-powered student placement prediction system using 19 academic, technical, and experience-based features. Compared Logistic Regression, Decision Tree, Random Forest, and Gradient Boosting models and selected Logistic Regression based on **81.33% accuracy** and **91.08% ROC-AUC**. Built an interactive Streamlit dashboard with placement probability, career recommendation, skill-gap analysis, and Explainable AI feature contributions.
 
-Streamlit
+## ⭐ Project Highlights
 
-Python
+- ✔ 1,500 Student Records
+- ✔ 19 ML Input Features
+- ✔ 4 ML Algorithms Compared
+- ✔ 81.33% Accuracy
+- ✔ 91.08% ROC-AUC
+- ✔ Placement Probability
+- ✔ Career Recommendation
+- ✔ Skill Gap Analysis
+- ✔ Explainable AI
+- ✔ Interactive Streamlit UI
 
-Career recommendation logic
+## 📜 License
 
-It provides a practical real-world use case for students and placement
-preparation.
+This project is intended for educational, academic, and portfolio purposes.
 
-🔮 Future Enhancements
+## 🙌 Acknowledgement
 
-Possible future improvements include:
-
-📊 Interactive analytics dashboard
-
-📈 More advanced model tuning
-
-🤖 SHAP-based explanations
-
-🧠 Personalized learning roadmap
-
-📚 Course recommendations
-
-💼 Resume analysis
-
-📄 Resume skill extraction
-
-🎤 Interview preparation module
-
-🏢 Company-specific placement prediction
-
-☁️ Cloud deployment
-
-🔐 User authentication
-
-💾 Student profile database
-
-📱 Mobile-friendly interface
-
-⚠️ Limitations
-
-The prediction quality depends on the dataset used for training.
-
-An 81.33% accuracy does not mean that a student's real-world
-placement outcome can be predicted with 81.33% certainty.
-
-Placement decisions can depend on many factors that are not represented
-in the dataset, including:
-
-Interview performance
-
-Resume quality
-
-Company hiring requirements
-
-Economic conditions
-
-Communication during interviews
-
-Job availability
-
-Competition
-
-Company-specific selection criteria
-
-Therefore, the system should be considered a decision-support and
-educational tool, not a guaranteed placement predictor.
-
-👨‍💻 Project Learning Outcomes
-
-By completing this project, you demonstrate experience with:
-
-Python
-  ↓
-Pandas
-  ↓
-Data Preprocessing
-  ↓
-Scikit-learn
-  ↓
-Machine Learning
-  ↓
-Model Evaluation
-  ↓
-Explainable AI
-  ↓
-Data Visualization
-  ↓
-Streamlit
-  ↓
-AI Web Application
-
-📌 Resume Description
-
-AI Student Placement Prediction & Career Recommendation System
-
-Technologies: Python, Pandas, Scikit-learn, Logistic Regression,
-Matplotlib, Streamlit
-
-Developed an AI-powered student placement prediction system using 19
-academic, technical, and experience-based features. Compared Logistic
-Regression, Decision Tree, Random Forest, and Gradient Boosting models
-and selected Logistic Regression based on 81.33% accuracy and 91.08%
-ROC-AUC. Built an interactive Streamlit dashboard with placement
-probability, career recommendation, skill-gap analysis, and
-Explainable AI feature contributions.
-
-⭐ Project Highlights
-
-✔ 1,500 Student Records
-✔ 19 ML Input Features
-✔ 4 ML Algorithms Compared
-✔ 81.33% Accuracy
-✔ 91.08% ROC-AUC
-✔ Placement Probability
-✔ Career Recommendation
-✔ Skill Gap Analysis
-✔ Explainable AI
-✔ Interactive Streamlit UI
-
-📜 License
-
-This project is intended for educational, academic, and portfolio
-purposes.
-
-🙌 Acknowledgement
-
-Built as an academic/portfolio project to demonstrate the practical
-application of Machine Learning and Explainable AI in student placement
-and career guidance.
+Built as an academic/portfolio project to demonstrate the practical application of Machine Learning and Explainable AI in student placement and career guidance.
